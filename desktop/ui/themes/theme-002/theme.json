@@ -1,0 +1,9 @@
+{
+  "id": "theme-002",
+  "name": "Aurora Bloom",
+  "colors": [
+    "hsl(138 48% 17%)",
+    "hsl(181 48% 46%)",
+    "hsl(231 63% 66%)"
+  ]
+}

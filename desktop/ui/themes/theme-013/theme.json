@@ -1,0 +1,9 @@
+{
+  "id": "theme-013",
+  "name": "Glacier Haze",
+  "colors": [
+    "hsl(210 48% 17%)",
+    "hsl(253 48% 46%)",
+    "hsl(303 63% 66%)"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "theme-001",
+  "name": "Aurora Mist",
+  "colors": [
+    "hsl(0 48% 17%)",
+    "hsl(43 48% 46%)",
+    "hsl(93 63% 66%)"
+  ]
+}

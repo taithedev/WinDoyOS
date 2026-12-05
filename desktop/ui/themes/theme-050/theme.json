@@ -1,0 +1,9 @@
+{
+  "id": "theme-050",
+  "name": "Ocean Horizon",
+  "colors": [
+    "hsl(258 48% 17%)",
+    "hsl(301 48% 46%)",
+    "hsl(351 63% 66%)"
+  ]
+}

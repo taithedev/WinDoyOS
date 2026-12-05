@@ -1,0 +1,9 @@
+{
+  "id": "theme-060",
+  "name": "Ember Horizon",
+  "colors": [
+    "hsl(193 48% 17%)",
+    "hsl(236 48% 46%)",
+    "hsl(286 63% 66%)"
+  ]
+}

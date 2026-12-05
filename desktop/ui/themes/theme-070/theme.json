@@ -1,0 +1,9 @@
+{
+  "id": "theme-070",
+  "name": "Lunar Horizon",
+  "colors": [
+    "hsl(128 48% 17%)",
+    "hsl(171 48% 46%)",
+    "hsl(221 63% 66%)"
+  ]
+}

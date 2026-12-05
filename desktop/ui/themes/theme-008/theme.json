@@ -1,0 +1,9 @@
+{
+  "id": "theme-008",
+  "name": "Aurora Pulse",
+  "colors": [
+    "hsl(243 48% 17%)",
+    "hsl(286 48% 46%)",
+    "hsl(336 63% 66%)"
+  ]
+}

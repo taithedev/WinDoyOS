@@ -1,0 +1,9 @@
+{
+  "id": "theme-004",
+  "name": "Aurora Drift",
+  "colors": [
+    "hsl(53 48% 17%)",
+    "hsl(96 48% 46%)",
+    "hsl(146 63% 66%)"
+  ]
+}

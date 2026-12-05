@@ -1,0 +1,9 @@
+{
+  "id": "theme-010",
+  "name": "Aurora Horizon",
+  "colors": [
+    "hsl(158 48% 17%)",
+    "hsl(201 48% 46%)",
+    "hsl(251 63% 66%)"
+  ]
+}

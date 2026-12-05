@@ -1,0 +1,9 @@
+{
+  "id": "theme-100",
+  "name": "Midnight Horizon",
+  "colors": [
+    "hsl(293 48% 17%)",
+    "hsl(336 48% 46%)",
+    "hsl(26 63% 66%)"
+  ]
+}

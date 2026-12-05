@@ -1,0 +1,9 @@
+{
+  "id": "theme-080",
+  "name": "Quartz Horizon",
+  "colors": [
+    "hsl(63 48% 17%)",
+    "hsl(106 48% 46%)",
+    "hsl(156 63% 66%)"
+  ]
+}
