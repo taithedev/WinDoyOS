@@ -19,7 +19,7 @@ jobs:
           bash -n flowos/build.sh
           sh -n flowos/image/config/includes.chroot/usr/local/bin/flow-win
           sh -n flowos/image/config/includes.chroot/usr/local/bin/flow-first-session
-          python3 -m py_compile flowos/tools/boot_frames.py
+          python3 -m py_compile flowos/tools/boot_frames.py flowos/tools/check-kernel.py
           bash -n flowos/tools/inspect-iso.sh
           bash -n flowos/tools/verify-boot.sh
       - name: Build isolated Debian image builder
@@ -39,7 +39,9 @@ jobs:
           sudo apt-get install -y qemu-system-x86 ovmf
           if test -e /dev/kvm; then sudo chmod a+rw /dev/kvm; fi
       - name: Boot actual ISO in UEFI VM
-        run: bash flowos/tools/verify-boot.sh out/FlowOS-amd64.iso
+        run: bash flowos/tools/verify-boot.sh out/FlowOS-amd64.iso uefi
+      - name: Boot actual ISO in legacy BIOS VM
+        run: bash flowos/tools/verify-boot.sh out/FlowOS-amd64.iso bios
       - uses: actions/upload-artifact@v4
         with:
           name: FlowOS-amd64
@@ -48,7 +50,9 @@ jobs:
             out/SHA256SUMS
             out/boot-report.txt
             out/efi-files.txt
-            out/boot-success.ppm
+            out/kernel-report.txt
+            out/boot-uefi/boot-success.ppm
+            out/boot-bios/boot-success.ppm
           compression-level: 0
           if-no-files-found: error
           retention-days: 14
@@ -63,5 +67,7 @@ jobs:
             out/efi-files.txt
             out/grub-config.txt
             out/live-files.txt
-            out/boot-*.ppm
+            out/kernel-report.txt
+            out/boot-uefi/
+            out/boot-bios/
           if-no-files-found: ignore

@@ -24,3 +24,10 @@ cat "$out/live-files.txt"
 grep -q 'vmlinuz' "$out/live-files.txt"
 grep -q 'initrd' "$out/live-files.txt"
 grep -q 'filesystem.squashfs' "$out/live-files.txt"
+
+mkdir -p "$tmp/live"
+while IFS= read -r name; do
+    xorriso -osirrox on -indev "$iso" -extract "/live/$name" "$tmp/live/$name"
+done < <(sed -nE "s/^'(vmlinuz[^']*|initrd[^']*)'$/\\1/p" "$out/live-files.txt")
+xorriso -osirrox on -indev "$iso" -extract /isolinux "$tmp/isolinux"
+python3 /src/tools/check-kernel.py "$tmp/live" "$tmp/isolinux" "$tmp/grub.cfg" "$tmp/config.cfg" | tee "$out/kernel-report.txt"
