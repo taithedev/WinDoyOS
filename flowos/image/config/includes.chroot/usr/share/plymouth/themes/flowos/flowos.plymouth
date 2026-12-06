@@ -1,0 +1,7 @@
+[Plymouth Theme]
+Name=FlowOS
+Description=Animated FlowOS bloom
+ModuleName=script
+[script]
+ImageDir=/usr/share/plymouth/themes/flowos
+ScriptFile=/usr/share/plymouth/themes/flowos/flowos.script

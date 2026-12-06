@@ -1,0 +1,23 @@
+Window.SetBackgroundTopColor(0.025,0.035,0.07);
+Window.SetBackgroundBottomColor(0.025,0.035,0.07);
+for (i=0;i<36;i++) {
+  frames[i]=Image("frame-"+i+".png");
+}
+flower=Sprite(frames[0]);
+flower.SetPosition(Window.GetWidth()/2-140,Window.GetHeight()/2-160,1);
+labelImage=Image.Text("F L O W O S",0.86,0.96,1);
+label=Sprite(labelImage);
+label.SetPosition(Window.GetWidth()/2-labelImage.GetWidth()/2,Window.GetHeight()/2+115,2);
+frame=0;
+fun refresh() {
+  frame=(frame+1)%108;
+  flower.SetImage(frames[Math.Int(frame/3)]);
+}
+Plymouth.SetRefreshFunction(refresh);
+fun progress(duration,value) {
+  bar.SetX(Window.GetWidth()/2-100);
+  bar.SetY(Window.GetHeight()/2+165);
+  bar.SetImage(Image("bar.png").Scale(Math.Max(1,Math.Int(value*200)),3));
+}
+bar=Sprite();
+Plymouth.SetBootProgressFunction(progress);

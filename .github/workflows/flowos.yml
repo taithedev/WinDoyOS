@@ -1,0 +1,40 @@
+name: FlowOS ISO
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'flowos/**'
+      - '.github/workflows/flowos.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  iso:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate scripts
+        run: |
+          bash -n flowos/build.sh
+          sh -n flowos/image/config/includes.chroot/usr/local/bin/flow-win
+          sh -n flowos/image/config/includes.chroot/usr/local/bin/flow-first-session
+          python3 -m py_compile flowos/tools/boot_frames.py
+      - name: Build isolated Debian image builder
+        run: docker build -t flowos-builder -f flowos/Dockerfile flowos
+      - name: Compile FlowGlass and assemble bootable image
+        run: |
+          mkdir -p out
+          docker run --rm --privileged -v "$PWD/flowos:/src:ro" -v "$PWD/out:/out" flowos-builder
+      - name: Verify image
+        run: |
+          cd out
+          sha256sum -c SHA256SUMS
+          test -s FlowOS-amd64.iso
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FlowOS-amd64
+          path: out/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7

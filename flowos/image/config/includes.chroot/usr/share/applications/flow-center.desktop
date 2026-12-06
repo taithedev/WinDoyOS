@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Flow Center
+Comment=FlowOS workspace and FlowGlass
+Exec=flow-center
+Icon=flowos
+Categories=System;Utility;
+Terminal=false

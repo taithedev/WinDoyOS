@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=FlowOS first-session layout
+Exec=/usr/local/bin/flow-first-session
+OnlyShowIn=KDE;
+NoDisplay=true

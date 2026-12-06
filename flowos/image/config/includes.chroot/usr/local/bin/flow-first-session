@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+state="${XDG_STATE_HOME:-$HOME/.local/state}/flowos"
+mkdir -p "$state"
+test ! -e "$state/layout-v1" || exit 0
+qdbus=/usr/lib/qt6/bin/qdbus
+test -x "$qdbus" || qdbus=$(command -v qdbus6 || command -v qdbus)
+for i in $(seq 1 25); do
+  if "$qdbus" org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript "$(cat /usr/share/flowos/plasma/layout.js)"; then
+    touch "$state/layout-v1"
+    exit 0
+  fi
+  sleep 2
+done
+exit 1

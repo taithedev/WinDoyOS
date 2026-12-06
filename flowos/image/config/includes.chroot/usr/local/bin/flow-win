@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+if [ "$(id -u)" -eq 0 ]; then printf '%s\n' "Run Windows apps as a regular user." >&2; exit 1; fi
+export WINEPREFIX="${XDG_DATA_HOME:-$HOME/.local/share}/flowos/compat/default"
+mkdir -p "$WINEPREFIX"
+if [ "${1:-}" = "--system32" ]; then
+    wineboot -u
+    exec dolphin "$WINEPREFIX/drive_c/windows/system32"
+fi
+if [ "$#" -ne 1 ]; then printf '%s\n' "Choose a trusted Windows EXE file." >&2; exit 2; fi
+case "$1" in *.[eE][xX][eE]) ;; *) printf '%s\n' "Only EXE files are supported." >&2; exit 2;; esac
+file=$(realpath -- "$1")
+test -f "$file"
+exec wine "$file"

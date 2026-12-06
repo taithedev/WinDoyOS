@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Flow Windows Compatibility
+Comment=Run a trusted Windows executable with Wine
+Exec=flow-win %f
+Icon=application-x-executable
+MimeType=application/x-ms-dos-executable;application/vnd.microsoft.portable-executable;application/x-msdownload;
+Categories=System;
+Terminal=false
