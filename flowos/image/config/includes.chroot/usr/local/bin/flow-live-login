@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+id flow >/dev/null
+session=""
+for p in /usr/share/wayland-sessions/plasma.desktop /usr/share/wayland-sessions/plasmawayland.desktop; do
+    if test -f "$p"; then session=$(basename "$p"); break; fi
+done
+test -n "$session"
+mkdir -p /etc/sddm.conf.d
+printf '[Autologin]\nUser=flow\nSession=%s\nRelogin=false\n' "$session" > /etc/sddm.conf.d/zz-flow-live.conf
+if test -c /dev/ttyS0; then printf 'FLOWOS_LIVE_LOGIN_CONFIGURED\n' > /dev/ttyS0 || true; fi

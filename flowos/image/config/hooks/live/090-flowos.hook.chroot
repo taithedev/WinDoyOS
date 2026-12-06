@@ -7,3 +7,4 @@ systemctl enable NetworkManager.service
 systemctl enable sddm.service
 systemctl enable flow-boot-verify.service
 systemctl set-default graphical.target
+systemctl enable flow-live-login.service

@@ -20,6 +20,8 @@ jobs:
           sh -n flowos/image/config/includes.chroot/usr/local/bin/flow-win
           sh -n flowos/image/config/includes.chroot/usr/local/bin/flow-first-session
           python3 -m py_compile flowos/tools/boot_frames.py
+          bash -n flowos/tools/inspect-iso.sh
+          bash -n flowos/tools/verify-boot.sh
       - name: Build isolated Debian image builder
         run: docker build -t flowos-builder -f flowos/Dockerfile flowos
       - name: Compile FlowGlass and assemble bootable image
@@ -41,7 +43,12 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: FlowOS-amd64
-          path: out/
+          path: |
+            out/FlowOS-amd64.iso
+            out/SHA256SUMS
+            out/boot-report.txt
+            out/efi-files.txt
+            out/boot-success.ppm
           compression-level: 0
           if-no-files-found: error
           retention-days: 14
@@ -53,4 +60,8 @@ jobs:
             out/boot-serial.log
             out/qemu.log
             out/boot-report.txt
+            out/efi-files.txt
+            out/grub-config.txt
+            out/live-files.txt
+            out/boot-*.ppm
           if-no-files-found: ignore

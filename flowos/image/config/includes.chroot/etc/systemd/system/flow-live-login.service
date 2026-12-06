@@ -1,0 +1,13 @@
+[Unit]
+Description=Configure FlowOS live session login
+ConditionKernelCommandLine=boot=live
+After=live-config.service
+Before=display-manager.service sddm.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/flow-live-login
+RemainAfterExit=yes
+
+[Install]
+WantedBy=graphical.target

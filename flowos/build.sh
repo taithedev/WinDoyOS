@@ -12,7 +12,15 @@ find "$target/usr/local/bin" -type f -exec chmod 755 {} +
 chmod 755 "$work/image/config/hooks/live/"*.hook.chroot
 python3 /src/tools/boot_frames.py "$target/usr/share/plymouth/themes/flowos"
 cd "$work/image"
-lb config --distribution trixie --architectures amd64 --binary-images iso-hybrid --bootloaders "grub-pc grub-efi" --debian-installer live --archive-areas "main contrib non-free-firmware" --iso-application "FlowOS" --iso-volume "FlowOS 0.4" --bootappend-live "boot=live components quiet splash username=flow hostname=flowos console=tty0 console=ttyS0,115200n8" --apt-recommends true
+mkdir -p config/bootloaders/grub-pc
+cp /usr/share/live/build/bootloaders/grub-pc/config.cfg config/bootloaders/grub-pc/config.cfg
+cat >> config/bootloaders/grub-pc/config.cfg <<'EOF'
+
+set default=0
+set timeout_style=menu
+set timeout=5
+EOF
+lb config --distribution trixie --architectures amd64 --binary-images iso-hybrid --bootloaders "grub-pc grub-efi" --uefi-secure-boot enable --debian-installer live --archive-areas "main contrib non-free-firmware" --iso-application "FlowOS" --iso-volume "FlowOS 0.4.1" --bootappend-live "boot=live components splash username=flow hostname=flowos console=tty0 console=ttyS0,115200n8 systemd.show_status=1" --apt-recommends true
 lb build
 iso=$(find . -maxdepth 1 -name '*.iso' -type f -print -quit)
 test -n "$iso"
@@ -21,3 +29,4 @@ cd /out
 sha256sum FlowOS-amd64.iso > SHA256SUMS
 xorriso -indev FlowOS-amd64.iso -report_el_torito plain > boot-report.txt 2>&1
 grep -qi 'UEFI' boot-report.txt
+bash /src/tools/inspect-iso.sh /out/FlowOS-amd64.iso

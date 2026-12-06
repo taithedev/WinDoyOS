@@ -1,9 +1,13 @@
 #!/bin/sh
 set -eu
-for i in $(seq 1 120); do
-  if systemctl is-active --quiet display-manager.service && pgrep -x plasmashell >/dev/null && test -x /usr/local/bin/flow-center; then
+printf 'FLOWOS_BOOT_SERVICE_STARTED\n' > /dev/ttyS0
+for i in $(seq 1 300); do
+  if systemctl is-active --quiet display-manager.service && pgrep -u flow -x plasmashell >/dev/null && test -x /usr/local/bin/flow-center; then
     printf 'FLOWOS_DESKTOP_READY\n' > /dev/ttyS0
     exit 0
+  fi
+  if [ $((i % 30)) -eq 0 ]; then
+    { echo "FlowOS graphical startup diagnostics"; systemctl status display-manager.service --no-pager || true; loginctl list-sessions --no-pager || true; journalctl -b -u sddm --no-pager -n 20 || true; } > /dev/ttyS0 2>&1
   fi
   sleep 2
 done
