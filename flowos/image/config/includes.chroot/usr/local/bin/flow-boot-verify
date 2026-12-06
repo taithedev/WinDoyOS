@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+for i in $(seq 1 120); do
+  if systemctl is-active --quiet display-manager.service && pgrep -x plasmashell >/dev/null && test -x /usr/local/bin/flow-center; then
+    printf 'FLOWOS_DESKTOP_READY\n' > /dev/ttyS0
+    exit 0
+  fi
+  sleep 2
+done
+printf 'FLOWOS_DESKTOP_TIMEOUT\n' > /dev/ttyS0
+exit 1

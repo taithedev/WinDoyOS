@@ -1,4 +1,4 @@
-# FlowOS — 0.3 developer preview
+# FlowOS — 0.4 developer preview
 
 FlowOS is a bootable desktop Linux distribution based on Debian 13 (trixie), KDE Plasma 6, KWin and Wine. It is no longer designed solely as a Windows application. The previous Windows desktop application and Neon account backend remain in desktop/ and server/ as separate legacy projects.
 
@@ -18,9 +18,12 @@ docker run --rm --privileged -v "$PWD/flowos:/src:ro" -v "$PWD/out:/out" flowos-
 - FlowGlass: independent Qt Quick GPU shader with texture sampling, edge distortion, RGB dispersion, soft lighting, blur, and rounded masks. Flow Center demonstrates this on a live scene. KWin provides desktop-wide compositor blur separately.
 - Firefox ESR, Dolphin, Konsole, Kate, system settings, disk and filesystem tools.
 - Wine prefix at ~/.local/share/flowos/compat/default, containing Wine's virtual C: drive and System32 after initialization. Not Microsoft's System32. Windows compatibility is application-dependent; Windows drivers and many anti-cheat systems are unsupported.
-- Local Linux user accounts, normal user privileges, separate per-user files. The old Neon web account service is not yet wired into this OS.
+- Local Linux user accounts, normal user privileges, separate per-user files. Flow ID connects to the existing Neon-backed HTTPS account service in Flow Center. Sign in, create an account, sync appearance or sign out. Cloud accounts are optional and separate from Linux users.
 
 No fixed boot delay. Startup duration depends on hardware. This is an early distribution, not a new kernel or a tested replacement for a production operating system. No claim of Secure Boot support, universal Windows compatibility, or system-wide FlowGlass refraction.
 
 ## Source
 See flowos/docs/architecture.md and flowos/docs/testing.md. The previous WinDoyOS application remains buildable via its own workflow.
+
+## Boot verification
+CI now starts the generated ISO using QEMU and OVMF, waits for a live Plasma desktop marker and uploads the ISO only if that check passes. This is not hardware or installer certification. Cloud session credentials stay in memory and the database password stays server-side.

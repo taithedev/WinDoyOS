@@ -12,7 +12,7 @@ find "$target/usr/local/bin" -type f -exec chmod 755 {} +
 chmod 755 "$work/image/config/hooks/live/"*.hook.chroot
 python3 /src/tools/boot_frames.py "$target/usr/share/plymouth/themes/flowos"
 cd "$work/image"
-lb config --distribution trixie --architectures amd64 --binary-images iso-hybrid --bootloaders grub-efi --debian-installer live --archive-areas "main contrib non-free-firmware" --iso-application "FlowOS" --iso-volume "FlowOS 0.3" --bootappend-live "boot=live components quiet splash username=flow hostname=flowos" --apt-recommends true
+lb config --distribution trixie --architectures amd64 --binary-images iso-hybrid --bootloaders "grub-pc grub-efi" --debian-installer live --archive-areas "main contrib non-free-firmware" --iso-application "FlowOS" --iso-volume "FlowOS 0.4" --bootappend-live "boot=live components quiet splash username=flow hostname=flowos console=tty0 console=ttyS0,115200n8" --apt-recommends true
 lb build
 iso=$(find . -maxdepth 1 -name '*.iso' -type f -print -quit)
 test -n "$iso"

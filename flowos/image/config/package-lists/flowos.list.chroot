@@ -16,7 +16,6 @@ sddm
 kde-config-sddm
 breeze
 breeze-icon-theme
-kde-plasma-addons
 plasma-pa
 powerdevil
 xdg-desktop-portal-kde
@@ -26,7 +25,7 @@ dolphin
 konsole
 kate
 ark
-spectacle
+kde-spectacle
 gwenview
 okular
 systemsettings
@@ -57,3 +56,5 @@ qml6-module-qtquick-templates
 qml6-module-qtqml-workerscript
 qt6-wayland
 qdbus-qt6
+ca-certificates
+libqt6network6

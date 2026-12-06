@@ -13,6 +13,7 @@ ApplicationWindow {
     title: "Flow Center"
     color: "#0a1220"
     property string message: ""
+    property var paletteColors: accountBridge.theme === "theme-002" ? ["#755197","#c06c92","#4a527d","#b6b2f4","#513b74"] : accountBridge.theme === "theme-003" ? ["#1a6c83","#25819b","#3b9d9c","#78d4bf","#284d7b"] : ["#3c5bad","#6954ae","#327a9b","#74c7b9","#554b83"]
     property var disks: systemBridge.volumes()
     property real phase: 0
     NumberAnimation on phase { from: 0; to: 6.28318; duration: 14000; loops: Animation.Infinite; running: true }
@@ -36,7 +37,7 @@ ApplicationWindow {
                 radius: width/2
                 x: scene.width*(.18+index*.14)-width/2+Math.sin(win.phase+index)*70
                 y: scene.height*.46-height/2+Math.cos(win.phase+index*1.7)*140
-                color: ["#3c5bad","#6954ae","#327a9b","#74c7b9","#554b83"][index]
+                color: win.paletteColors[index]
                 opacity: .7
                 rotation: 15
                 gradient: Gradient {
@@ -57,7 +58,8 @@ ApplicationWindow {
                 Label { text: "Your workspace."; color: "white"; font.pixelSize: 42; font.weight: Font.Light }
             }
             Item { Layout.fillWidth: true }
-            Label { text: "@" + systemBridge.user(); color: "#dbeaff"; font.pixelSize: 16 }
+            Button { text: accountBridge.username ? "@" + accountBridge.username : "Flow ID"; onClicked: identity.open() }
+            Label { text: "Local: " + systemBridge.user(); color: "#dbeaff"; font.pixelSize: 13 }
         }
         RowLayout {
             Layout.fillWidth: true
@@ -123,6 +125,43 @@ ApplicationWindow {
             }
         }
         Label { text: win.message || "FlowGlass 0.1 · GPU scene sampling  /  FlowOS developer preview"; color: "#e5efff"; Layout.fillWidth:true; elide: Text.ElideRight }
+    }
+    Dialog {
+        id: identity
+        title: "Flow ID"
+        modal: true
+        anchors.centerIn: parent
+        width: 420
+        standardButtons: Dialog.Close
+        contentItem: ColumnLayout {
+            spacing: 10
+            Label { text: accountBridge.status; Layout.fillWidth: true; wrapMode: Text.WordWrap }
+            TextField { id: username; placeholderText: "Username"; visible: !accountBridge.username; Layout.fillWidth: true }
+            TextField { id: password; placeholderText: "Password (10+ characters)"; echoMode: TextInput.Password; visible: !accountBridge.username; Layout.fillWidth: true }
+            RowLayout {
+                visible: !accountBridge.username
+                Button { text: "Sign in"; enabled: !accountBridge.busy; onClicked: { accountBridge.request("login",username.text,password.text); password.clear() } }
+                Button { text: "Create account"; enabled: !accountBridge.busy; onClicked: { accountBridge.request("register",username.text,password.text); password.clear() } }
+            }
+            BusyIndicator { running: accountBridge.busy; visible: running; Layout.alignment: Qt.AlignHCenter }
+            Label { text: "Cloud appearance"; visible: !!accountBridge.username }
+            RowLayout {
+                visible: !!accountBridge.username
+                Repeater {
+                    model: ["Ocean","Orchid","Tidal"]
+                    Button {
+                        required property int index
+                        required property string modelData
+                        text: modelData
+                        enabled: !accountBridge.busy
+                        onClicked: accountBridge.request("preferences","","","theme-00"+(index+1))
+                    }
+                }
+            }
+            Button { text: "Sign out"; visible: !!accountBridge.username; enabled: !accountBridge.busy; onClicked: accountBridge.request("logout") }
+            Label { text: "Cloud identity does not replace your local Linux user or grant system privileges."; wrapMode: Text.WordWrap; Layout.fillWidth:true }
+        }
+        onClosed: password.clear()
     }
     FileDialog {
         id: exe

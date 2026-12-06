@@ -1,0 +1,14 @@
+[Unit]
+Description=FlowOS live boot readiness
+After=display-manager.service systemd-user-sessions.service
+ConditionKernelCommandLine=boot=live
+ConditionVirtualization=|kvm
+ConditionVirtualization=|qemu
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/flow-boot-verify
+TimeoutStartSec=300
+
+[Install]
+WantedBy=graphical.target

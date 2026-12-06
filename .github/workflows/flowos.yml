@@ -31,10 +31,26 @@ jobs:
           cd out
           sha256sum -c SHA256SUMS
           test -s FlowOS-amd64.iso
+      - name: Install UEFI VM test tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y qemu-system-x86 ovmf
+          if test -e /dev/kvm; then sudo chmod a+rw /dev/kvm; fi
+      - name: Boot actual ISO in UEFI VM
+        run: bash flowos/tools/verify-boot.sh out/FlowOS-amd64.iso
       - uses: actions/upload-artifact@v4
         with:
           name: FlowOS-amd64
           path: out/
           compression-level: 0
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: flowos-boot-diagnostics
+          path: |
+            out/boot-serial.log
+            out/qemu.log
+            out/boot-report.txt
+          if-no-files-found: ignore
