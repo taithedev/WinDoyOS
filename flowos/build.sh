@@ -24,7 +24,7 @@ mkdir -p config/bootloaders/isolinux
 cp /usr/share/live/build/bootloaders/isolinux/isolinux.cfg config/bootloaders/isolinux/isolinux.cfg
 sed -i -E '/^[[:space:]]*timeout[[:space:]]/Id' config/bootloaders/isolinux/isolinux.cfg
 printf '\nTIMEOUT 50\n' >> config/bootloaders/isolinux/isolinux.cfg
-lb config --distribution trixie --architectures amd64 --linux-flavours amd64 --binary-images iso-hybrid --bootloaders "syslinux grub-efi" --uefi-secure-boot enable --debian-installer live --archive-areas "main contrib non-free-firmware" --iso-application "FlowOS" --iso-volume "FlowOS 0.4.2" --bootappend-live "boot=live components splash username=flow hostname=flowos console=tty0 console=ttyS0,115200n8 systemd.show_status=1" --apt-recommends true
+lb config --distribution trixie --architectures amd64 --linux-flavours amd64 --binary-images iso-hybrid --bootloaders "syslinux grub-efi" --uefi-secure-boot enable --debian-installer live --archive-areas "main contrib non-free-firmware" --iso-application "FlowOS" --iso-volume "FlowOS 0.4.3" --bootappend-live "boot=live components splash username=flow hostname=flowos console=tty0 console=ttyS0,115200n8 systemd.show_status=1" --apt-recommends true
 lb build
 iso=$(find . -maxdepth 1 -name '*.iso' -type f -print -quit)
 test -n "$iso"
